@@ -1,0 +1,42 @@
+[
+    {
+        "question": "What is the total revenue generated in the year 2024?",
+        "sql": "SELECT SUM(t1.total_amount) FROM sales_fact AS t1 JOIN date_dim AS t2 ON t1.date_key = t2.date_key WHERE t2.year = 2024"
+    },
+    {
+        "question": "List the top 5 products by total quantity sold.",
+        "sql": "SELECT t2.product_name, SUM(t1.quantity_sold) FROM sales_fact AS t1 JOIN product_dim AS t2 ON t1.product_id = t2.product_id GROUP BY t2.product_name ORDER BY SUM(t1.quantity_sold) DESC LIMIT 5"
+    },
+    {
+        "question": "How many customers are located in New York?",
+        "sql": "SELECT COUNT(customer_id) FROM customer_dim WHERE city = 'New York'"
+    },
+    {
+        "question": "What is the total sales amount for 'Electronics' category in Q1 2024?",
+        "sql": "SELECT SUM(t1.total_amount) FROM sales_fact AS t1 JOIN date_dim AS t2 ON t1.date_key = t2.date_key JOIN product_dim AS t3 ON t1.product_id = t3.product_id WHERE t3.category = 'Electronics' AND t2.year = 2024 AND t2.quarter = 1"
+    },
+    {
+        "question": "Show the monthly sales trend for 'Online' stores in 2024.",
+        "sql": "SELECT t2.month, SUM(t1.total_amount) FROM sales_fact AS t1 JOIN date_dim AS t2 ON t1.date_key = t2.date_key JOIN store_dim AS t3 ON t1.store_id = t3.store_id WHERE t3.store_type = 'online' AND t2.year = 2024 GROUP BY t2.month ORDER BY t2.month"
+    },
+    {
+        "question": "Which brand has the highest average selling price?",
+        "sql": "SELECT t2.brand, AVG(t1.selling_price) FROM sales_fact AS t1 JOIN product_dim AS t2 ON t1.product_id = t2.product_id GROUP BY t2.brand ORDER BY AVG(t1.selling_price) DESC LIMIT 1"
+    },
+    {
+        "question": "Find customers who have spent more than $5000 in total.",
+        "sql": "SELECT t2.customer_name, SUM(t1.total_amount) FROM sales_fact AS t1 JOIN customer_dim AS t2 ON t1.customer_id = t2.customer_id GROUP BY t2.customer_name HAVING SUM(t1.total_amount) > 5000"
+    },
+    {
+        "question": "What is the current closing stock of 'Smartphone X' in 'Store A'?",
+        "sql": "SELECT t1.closing_stock FROM inventory_fact AS t1 JOIN product_dim AS t2 ON t1.product_id = t2.product_id JOIN store_dim AS t3 ON t1.store_id = t3.store_id JOIN date_dim AS t4 ON t1.date_key = t4.date_key WHERE t2.product_name = 'Smartphone X' AND t3.store_name = 'Store A' ORDER BY t4.date DESC LIMIT 1"
+    },
+    {
+        "question": "Compare the total sales between 'Gold' and 'Silver' loyalty tier customers.",
+        "sql": "SELECT t2.loyalty_tier, SUM(t1.total_amount) FROM sales_fact AS t1 JOIN customer_dim AS t2 ON t1.customer_id = t2.customer_id WHERE t2.loyalty_tier IN ('Gold', 'Silver') GROUP BY t2.loyalty_tier"
+    },
+    {
+        "question": "List all stores that opened before 2020.",
+        "sql": "SELECT store_name FROM store_dim WHERE opening_date < '2020-01-01'"
+    }
+]

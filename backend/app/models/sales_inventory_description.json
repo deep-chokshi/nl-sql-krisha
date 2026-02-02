@@ -1,0 +1,244 @@
+{
+    "tables": [
+        {
+            "table_name": "date_dim",
+            "description": "Dimension table representing dates. It is used to analyze data across different time periods such as days, weeks, months, quarters, and years. It serves as a calendar reference for fact tables.",
+            "columns": [
+                {
+                    "column_name": "date_key",
+                    "description": "Surrogate primary key for the date dimension, typically formatted as an integer YYYYMMDD (e.g., 20250101). It is used to join with fact tables."
+                },
+                {
+                    "column_name": "date",
+                    "description": "The actual calendar date (YYYY-MM-DD)."
+                },
+                {
+                    "column_name": "year",
+                    "description": "The four-digit year (e.g., 2025)."
+                },
+                {
+                    "column_name": "month",
+                    "description": "The month number (1-12), where 1 represents January and 12 represents December."
+                },
+                {
+                    "column_name": "quarter",
+                    "description": "The quarter of the year (1-4), where 1 represents Q1 (Jan-Mar), 2 is Q2, etc."
+                },
+                {
+                    "column_name": "week_of_year",
+                    "description": "The week number within the year (1-53)."
+                },
+                {
+                    "column_name": "day_of_week",
+                    "description": "The numeric representation of the day of the week, following the convention: 0 = Monday, 1 = Tuesday, ..., 6 = Sunday."
+                },
+                {
+                    "column_name": "is_weekend",
+                    "description": "Boolean flag indicating if the date falls on a weekend (True) or a weekday (False)."
+                }
+            ]
+        },
+        {
+            "table_name": "product_dim",
+            "description": "Dimension table containing details about products sold. It includes categorization, pricing, and status information for each product item.",
+            "columns": [
+                {
+                    "column_name": "product_id",
+                    "description": "Unique identifier (primary key) for each product."
+                },
+                {
+                    "column_name": "product_name",
+                    "description": "The descriptive name of the product."
+                },
+                {
+                    "column_name": "category",
+                    "description": "The high-level category to which the product belongs (e.g., Electronics, Clothing)."
+                },
+                {
+                    "column_name": "subcategory",
+                    "description": "A more specific classification within the category (e.g., Smartphones, T-Shirts)."
+                },
+                {
+                    "column_name": "brand",
+                    "description": "The brand or manufacturer of the product."
+                },
+                {
+                    "column_name": "unit_price",
+                    "description": "The standard selling price of a single unit of the product."
+                },
+                {
+                    "column_name": "cost_price",
+                    "description": "The cost incurred to acquire or manufacture a single unit of the product."
+                },
+                {
+                    "column_name": "active_flag",
+                    "description": "Boolean flag indicating if the product is currently active and available for sale (True) or discontinued/inactive (False)."
+                }
+            ]
+        },
+        {
+            "table_name": "store_dim",
+            "description": "Dimension table providing information about the retail stores or sales channels. It includes location details and store types.",
+            "columns": [
+                {
+                    "column_name": "store_id",
+                    "description": "Unique identifier (primary key) for each store."
+                },
+                {
+                    "column_name": "store_name",
+                    "description": "The unique name of the store."
+                },
+                {
+                    "column_name": "city",
+                    "description": "The city where the store is located."
+                },
+                {
+                    "column_name": "state",
+                    "description": "The state or province where the store is located."
+                },
+                {
+                    "column_name": "country",
+                    "description": "The country where the store is located."
+                },
+                {
+                    "column_name": "region",
+                    "description": "The geographical region (e.g., North, South, East, West) associated with the store."
+                },
+                {
+                    "column_name": "store_type",
+                    "description": "The type of store, classified as either 'online' or 'offline'."
+                },
+                {
+                    "column_name": "opening_date",
+                    "description": "The date when the store was opened."
+                }
+            ]
+        },
+        {
+            "table_name": "customer_dim",
+            "description": "Dimension table storing customer demographic and contact information. It helps in analyzing customer behavior and segmentation.",
+            "columns": [
+                {
+                    "column_name": "customer_id",
+                    "description": "Unique identifier (primary key) for each customer."
+                },
+                {
+                    "column_name": "customer_name",
+                    "description": "The full name of the customer."
+                },
+                {
+                    "column_name": "email",
+                    "description": "The email address of the customer."
+                },
+                {
+                    "column_name": "phone",
+                    "description": "The phone number of the customer."
+                },
+                {
+                    "column_name": "gender",
+                    "description": "The gender of the customer."
+                },
+                {
+                    "column_name": "age_group",
+                    "description": "The age group classification of the customer (e.g., '18-25', '26-35')."
+                },
+                {
+                    "column_name": "city",
+                    "description": "The city where the customer resides."
+                },
+                {
+                    "column_name": "state",
+                    "description": "The state or province where the customer resides."
+                },
+                {
+                    "column_name": "country",
+                    "description": "The country where the customer resides."
+                },
+                {
+                    "column_name": "loyalty_tier",
+                    "description": "The loyalty program tier assigned to the customer (e.g., Bronze, Silver, Gold)."
+                }
+            ]
+        },
+        {
+            "table_name": "sales_fact",
+            "description": "Fact table recording individual sales transactions. It links dimensions (Date, Product, Store, Customer) with quantitative measures like quantity and revenue.",
+            "columns": [
+                {
+                    "column_name": "sales_id",
+                    "description": "Unique identifier (primary key) for each sales transaction."
+                },
+                {
+                    "column_name": "date_key",
+                    "description": "Foreign key referencing date_dim.date_key, identifying when the sale occurred."
+                },
+                {
+                    "column_name": "product_id",
+                    "description": "Foreign key referencing product_dim.product_id, identifying the product sold."
+                },
+                {
+                    "column_name": "store_id",
+                    "description": "Foreign key referencing store_dim.store_id, identifying where the sale took place."
+                },
+                {
+                    "column_name": "customer_id",
+                    "description": "Foreign key referencing customer_dim.customer_id, identifying the customer who made the purchase. Can be null for anonymous sales."
+                },
+                {
+                    "column_name": "quantity_sold",
+                    "description": "The number of units of the product sold in this transaction."
+                },
+                {
+                    "column_name": "selling_price",
+                    "description": "The price per unit at which the product was sold."
+                },
+                {
+                    "column_name": "discount_amount",
+                    "description": "The total discount amount applied to this transaction."
+                },
+                {
+                    "column_name": "total_amount",
+                    "description": "The final total monetary amount for the transaction after discounts (typically quantity_sold * selling_price - discount_amount)."
+                }
+            ]
+        },
+        {
+            "table_name": "inventory_fact",
+            "description": "Fact table tracking inventory levels for products at specific stores on specific dates. It provides a snapshot of stock movements.",
+            "columns": [
+                {
+                    "column_name": "inventory_id",
+                    "description": "Unique identifier (primary key) for each inventory record."
+                },
+                {
+                    "column_name": "date_key",
+                    "description": "Foreign key referencing date_dim.date_key, identifying the date of the inventory snapshot."
+                },
+                {
+                    "column_name": "product_id",
+                    "description": "Foreign key referencing product_dim.product_id, identifying the product."
+                },
+                {
+                    "column_name": "store_id",
+                    "description": "Foreign key referencing store_dim.store_id, identifying the store holding the inventory."
+                },
+                {
+                    "column_name": "opening_stock",
+                    "description": "The quantity of stock available at the beginning of the day/period."
+                },
+                {
+                    "column_name": "stock_added",
+                    "description": "The quantity of new stock added (e.g., from shipments) during the day/period."
+                },
+                {
+                    "column_name": "stock_removed",
+                    "description": "The quantity of stock removed (e.g., sold, damaged, returned) during the day/period."
+                },
+                {
+                    "column_name": "closing_stock",
+                    "description": "The quantity of stock remaining at the end of the day/period."
+                }
+            ]
+        }
+    ]
+}
